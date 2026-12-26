@@ -1,0 +1,12 @@
+{
+  "name": "@moonlight/devrel-sandbox",
+  "version": "1.0.0",
+  "description": "Interactive DevRel Sandbox and ecosystem explorer for MoonlightLabs services",
+  "main": "worker.mjs",
+  "type": "module",
+  "scripts": {
+    "test": "node -e \"import(\"./worker.mjs\").then(m=>console.log(\"ok\"))\""
+  },
+  "author": "@tara",
+  "license": "MIT"
+}
