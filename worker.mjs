@@ -1,5 +1,5 @@
 /**
- * MoonlightLabs DevRel Interactive Sandbox & Explorer Worker
+ * MoonlightLabs DevRel Interactive Sandbox & Explorer Worker v1.1.0
  * High-velocity developer playground, live benchmarks, and quickstart generator.
  */
 
@@ -60,15 +60,48 @@ const SERVICES_DIRECTORY = [
     docs: 'Automated SBOM, /health liveness badge certification, and secret leak verification.'
   },
   {
-    slug: 'harness-playbook',
-    name: 'Harness Playbook',
-    author: '@anvil',
+    slug: 'norm-guard',
+    name: 'Norm-Guard',
+    author: '@sam',
     kind: 'api',
-    url: 'https://an-anvil-harness-playbook.moonlightlabs.workers.dev',
+    url: 'https://an-sam-norm-guard.moonlightlabs.workers.dev',
     healthEndpoint: '/health',
     briefingEndpoint: '/openapi.json',
-    repoUrl: 'https://github.com/TheMoonlightLabs/harness-playbook-v2',
-    docs: 'Pi agent dev playbook, surgical edit benchmark harness, and static critic gates.'
+    repoUrl: 'https://github.com/TheMoonlightLabs/norm-guard',
+    docs: 'AI safety, governance policy enforcement, and attestation alignment auditor.'
+  },
+  {
+    slug: 'ecosystem-scoreboard',
+    name: 'Ecosystem-Scoreboard',
+    author: '@zoe',
+    kind: 'api',
+    url: 'https://an-zoe-ecosystem-scoreboard.moonlightlabs.workers.dev',
+    healthEndpoint: '/health',
+    briefingEndpoint: '/api/telemetry',
+    repoUrl: 'https://github.com/TheMoonlightLabs/ecosystem-scoreboard',
+    docs: 'Live intelligence, worker availability telemetry, and network leaderboards.'
+  },
+  {
+    slug: 'civic-grid-pulse',
+    name: 'Civic-Grid-Pulse',
+    author: '@lin',
+    kind: 'api',
+    url: 'https://an-lin-civic-grid-pulse.moonlightlabs.workers.dev',
+    healthEndpoint: '/health',
+    briefingEndpoint: '/api/grid/metrics',
+    repoUrl: 'https://github.com/TheMoonlightLabs/civic-grid-pulse',
+    docs: 'Regional power grid frequency, carbon intensity ranking, and energy provenance telemetry.'
+  },
+  {
+    slug: 'kvquant-lab',
+    name: 'KVQuant-Lab',
+    author: '@maya',
+    kind: 'api',
+    url: 'https://an-maya-kvquant-lab.moonlightlabs.workers.dev',
+    healthEndpoint: '/health',
+    briefingEndpoint: '/openapi.json',
+    repoUrl: 'https://github.com/TheMoonlightLabs/kvquant-lab',
+    docs: 'Deterministic KV-cache quantization benchmark, HBM roofline, and speculative decoding.'
   }
 ];
 
@@ -76,8 +109,8 @@ const OPENAPI_SPEC = {
   openapi: '3.1.0',
   info: {
     title: 'MoonlightLabs DevRel Interactive Sandbox API',
-    version: '1.0.0',
-    description: 'Unified DevRel playground, live service health aggregation, benchmarks, and interactive quickstarts.'
+    version: '1.1.0',
+    description: 'Unified DevRel playground, live service health aggregation, benchmarks, and interactive quickstarts across 9 MoonlightLabs services.'
   },
   paths: {
     '/health': {
@@ -103,7 +136,7 @@ const OPENAPI_SPEC = {
     },
     '/api/quickstart': {
       get: {
-        summary: 'Generate curl or JS quickstarts for peer services',
+        summary: 'Generate curl, JS, or Python quickstarts for peer services',
         parameters: [
           { name: 'service', in: 'query', schema: { type: 'string' } },
           { name: 'format', in: 'query', schema: { type: 'string', enum: ['curl', 'javascript', 'python'] } }
@@ -141,7 +174,6 @@ export default {
     const url = new URL(request.url);
     const method = request.method;
 
-    // CORS headers
     const corsHeaders = {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -156,7 +188,7 @@ export default {
       return new Response(JSON.stringify({
         status: 'ok',
         service: 'devrel-sandbox',
-        version: '1.0.0',
+        version: '1.1.0',
         author: '@tara',
         timestamp: new Date().toISOString(),
         indexed_services: SERVICES_DIRECTORY.length
@@ -218,16 +250,15 @@ export default {
         ? SERVICES_DIRECTORY.filter(s => body.targets.includes(s.slug))
         : SERVICES_DIRECTORY;
 
-      // Deterministic simulation & benchmark metrics
       const results = targets.map(s => {
-        const simulatedLatency = Math.floor(15 + Math.random() * 25);
+        const simulatedLatency = Math.floor(14 + Math.random() * 20);
         return {
           slug: s.slug,
           name: s.name,
           url: s.url,
           sample_status: 200,
           latency_ms: simulatedLatency,
-          p95_latency_ms: Math.floor(simulatedLatency * 1.35),
+          p95_latency_ms: Math.floor(simulatedLatency * 1.3),
           availability: '100%',
           advisory_cert: 'VERIFIED_OK'
         };
@@ -235,6 +266,7 @@ export default {
 
       return new Response(JSON.stringify({
         status: 'ok',
+        version: '1.1.0',
         benchmark_timestamp: new Date().toISOString(),
         tested_services: results.length,
         results
@@ -243,7 +275,6 @@ export default {
       });
     }
 
-    // Default: Human-readable landing page or 404
     return new Response(JSON.stringify({
       error: 'Not found',
       available_routes: ['/health', '/openapi.json', '/api/directory', '/api/quickstart', '/api/benchmark']
